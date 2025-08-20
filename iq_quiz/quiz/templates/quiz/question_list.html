@@ -1,0 +1,11 @@
+<h1>Quiz Questions</h1>
+<a href="{% url 'question_create' %}">Add New Question</a>
+<ul>
+    {% for question in questions %}
+        <li>
+            {{ question.question_text }} 
+            <a href="{% url 'question_update' question.pk %}">Edit</a>
+            <a href="{% url 'question_delete' question.pk %}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
